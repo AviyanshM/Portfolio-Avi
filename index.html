@@ -1,120 +1,265 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aviyansh Manchanda - computer science student, builder, and incurable idea collector." />
-  <title>Aviyansh Manchanda - Building pleasantly weird things</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <style>
-    :root { --ink:#19221c; --paper:#fffdf7; --lime:#c8fb4c; --orange:#ff7043; --pink:#ffb4d0; --blue:#7fd7ff; --line:#19221c; }
-    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
-    body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans",sans-serif; overflow-x:hidden; }
-    .grain { position:fixed; pointer-events:none; inset:0; z-index:10; opacity:.07; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
-    main { max-width:1280px; padding:0 28px; margin:auto; } a { color:inherit; }
-    nav { height:86px; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid var(--line); }
-    .logo { text-decoration:none; font-family:"DM Mono",monospace; font-weight:500; font-size:15px; } .logo b { color:var(--orange); }
-    .nav-links { display:flex; gap:22px; align-items:center; font-size:14px; font-weight:600; } .nav-links a { text-decoration:none; } .nav-links a:hover { text-decoration:underline; text-underline-offset:4px; }
-    .hero { min-height:690px; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:32px; position:relative; }
-    .eyebrow { display:inline-flex; align-items:center; gap:8px; font:13px "DM Mono",monospace; letter-spacing:.03em; background:var(--lime); padding:8px 12px; transform:rotate(-2deg); border:2px solid var(--line); box-shadow:4px 4px 0 var(--ink); }
-    .dot { width:9px; height:9px; border-radius:50%; background:var(--orange); animation:blink 1.4s infinite; } @keyframes blink { 50% { opacity:.25; } }
-    h1 { font-family:"Playfair Display",serif; font-size:clamp(4rem,8.5vw,7.7rem); line-height:.87; letter-spacing:-.075em; margin:28px 0 25px; max-width:790px; } h1 em { color:var(--orange); font-weight:600; }
-    .intro { font-size:clamp(1.05rem,1.8vw,1.35rem); line-height:1.55; max-width:580px; margin:0 0 30px; } .intro strong { background:var(--pink); padding:0 4px; }
-    .button { display:inline-flex; align-items:center; gap:9px; border:2px solid var(--ink); background:var(--ink); color:var(--paper); padding:13px 18px; font-weight:700; text-decoration:none; box-shadow:5px 5px 0 var(--orange); transition:transform .18s,box-shadow .18s; } .button:hover { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--orange); }
-    .doodle { height:385px; border:2px solid var(--ink); background:var(--blue); box-shadow:9px 9px 0 var(--ink); transform:rotate(2deg); position:relative; overflow:hidden; }
-    .doodle .sun { position:absolute; width:96px;height:96px; border:3px solid var(--ink); border-radius:50%; right:38px; top:34px; background:var(--lime); } .doodle .sun:before { content:""; position:absolute; inset:-19px; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink); transform:rotate(45deg); }
-    .window { position:absolute; left:32px; bottom:32px; width:76%; background:var(--paper); border:3px solid var(--ink); padding:15px; transform:rotate(-4deg); } .window-bar { display:flex; gap:5px; border-bottom:2px solid var(--ink); padding-bottom:10px; } .window-bar i { width:9px;height:9px;border:2px solid var(--ink); border-radius:50%; background:var(--orange); } .window p { font:14px/1.5 "DM Mono",monospace; margin:14px 0 0; } .window p span { color:#0c9c5b; }
-    .arrow { position:absolute; right:20px; bottom:-12px; font-size:90px; transform:rotate(28deg); font-family:serif; }
-    .marquee { margin:0 calc(50% - 50vw); overflow:hidden; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); background:var(--orange); white-space:nowrap; } .marquee span { display:inline-block; padding:14px 0; font:16px "DM Mono",monospace; animation:slide 20s linear infinite; } @keyframes slide { to { transform:translateX(-50%); } }
-    section { padding:115px 0; border-bottom:2px solid var(--ink); } .section-tag { font:13px "DM Mono",monospace; color:#4a554d; } h2 { font-family:"Playfair Display",serif; font-size:clamp(2.6rem,5vw,4.8rem); line-height:.95; letter-spacing:-.05em; margin:12px 0 48px; }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:75px; } .about-copy { font-size:1.25rem; line-height:1.55; margin:0; } .facts { list-style:none; padding:0; margin:0; border-top:2px solid var(--ink); } .facts li { display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-bottom:2px solid var(--ink); font-size:15px; } .facts li span:last-child { font-weight:700; text-align:right; }
-    .timeline { max-width:900px; border-top:2px solid var(--ink); } .role { display:grid; grid-template-columns:180px 1fr; gap:24px; padding:25px 0; border-bottom:2px solid var(--ink); } .role-date { font:12px/1.5 "DM Mono",monospace; color:#4a554d; } .role h3 { margin:0 0 5px; font:700 1.45rem/1.05 "Playfair Display",serif; letter-spacing:-.03em; } .role .company { font-weight:700; margin:0 0 10px; } .role p { margin:0; line-height:1.5; max-width:600px; }
-    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; } .project { min-height:375px; padding:22px; display:flex; flex-direction:column; border:2px solid var(--ink); text-decoration:none; transition:transform .2s; } .project:hover { transform:translateY(-8px) rotate(-1deg); } .project:nth-child(1),.project:nth-child(5) { background:var(--lime); } .project:nth-child(2),.project:nth-child(4) { background:var(--pink); } .project:nth-child(3) { background:var(--blue); } .project-no { font:13px "DM Mono",monospace; } .project h3 { margin:30px 0 10px; font:700 2.2rem/1 "Playfair Display",serif; letter-spacing:-.04em; } .project p { margin:0; line-height:1.5; } .tags { margin-top:auto; padding-top:18px; display:flex; flex-wrap:wrap; gap:6px; } .tags span { border:1.5px solid var(--ink); padding:4px 7px; font:11px "DM Mono",monospace; }
-    .now { display:grid; grid-template-columns:1fr 1.15fr; gap:80px; } .now h2 { margin-bottom:0; } .now-list { list-style:none; padding:0; margin:0; } .now-list li { padding:19px 0; border-top:2px solid var(--ink); font-size:1.1rem; line-height:1.4; } .now-list li:last-child { border-bottom:2px solid var(--ink); } .now-list b { display:block; font:13px "DM Mono",monospace; margin-bottom:5px; color:#4a554d; }
-    .contact { text-align:center; padding:120px 0 90px; } .contact h2 { font-size:clamp(3.5rem,8vw,7rem); margin-bottom:22px; } .contact p { font-size:1.16rem; margin:0 auto 30px; max-width:490px; line-height:1.5; } .socials { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; } .socials a { border:2px solid var(--ink); padding:10px 13px; text-decoration:none; font:13px "DM Mono",monospace; font-weight:500; } .socials a:hover { background:var(--lime); }
-    footer { display:flex; justify-content:space-between; padding:23px 0; font:12px "DM Mono",monospace; }
-    @media (max-width:760px) { main { padding:0 18px; } nav { height:70px; } .nav-links a:not(:last-child) { display:none; } .hero { grid-template-columns:1fr; padding:75px 0; min-height:0; } .doodle { height:300px; max-width:430px; } .about-grid,.now { grid-template-columns:1fr; gap:35px; } .role { grid-template-columns:1fr; gap:8px; } .projects { grid-template-columns:1fr; } section { padding:75px 0; } .contact { padding:80px 0 60px; } footer { gap:14px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviyansh Manchanda</title>
+<meta name="claude:search" content="Personal portfolio of Aviyansh Manchanda. Visitors browse a project showcase with small working demos, an experience timeline, credentials and a resume viewer, and find contact links. Black dark mode with a light option.">
+<meta name="description" content="Aviyansh Manchanda builds full-stack and AI-powered products. Data science intern at Celebal Technologies, B.Tech CCE at Manipal University Jaipur.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="canonical" href="https://portfolio-avi-rose.vercel.app/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#080808">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://portfolio-avi-rose.vercel.app/">
+<meta property="og:title" content="Aviyansh Manchanda">
+<meta property="og:description" content="Full-stack and AI-powered products. Projects, experience and resume.">
+<meta property="og:image" content="https://portfolio-avi-rose.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aviyansh Manchanda","url":"https://portfolio-avi-rose.vercel.app/","email":"mailto:aviyanshmanchanda@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Jaipur","addressCountry":"IN"},"alumniOf":"Jayshree Periwal High School","affiliation":"Manipal University Jaipur","sameAs":["https://github.com/AviyanshM","https://www.linkedin.com/in/aviyansh-manchanda-7a3a37218/"],"knowsAbout":["Full-stack development","Machine learning","Generative AI","Fintech"]}</script>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="grain"></div>
-  <main>
-    <nav><a class="logo" href="#top">AVIYANSH<b>_</b>MANCHANDA</a><div class="nav-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#now">Now</a><a href="#hello">Say hello ↗</a></div></nav>
-    <header class="hero" id="top">
-      <div><span class="eyebrow"><i class="dot"></i> building at the intersection of AI + finance</span><h1>Ideas, <em>made</em> tangible.</h1><p class="intro">I’m Aviyansh - a Computer &amp; Communication Engineering student, startup operator, and builder of <strong>useful, slightly unexpected digital products.</strong></p><a class="button" href="#projects">See the experiments <span>↓</span></a></div>
-      <div class="doodle" aria-label="A playful illustration of a code window"><div class="sun"></div><div class="window"><div class="window-bar"><i></i><i></i><i></i></div><p>&gt; make something<br><span>✓ curiosity loaded</span><br>✓ caffeine optional<br>_</p></div><div class="arrow">↗</div></div>
-    </header>
-  </main>
+<a class="skip" href="#about">Skip to content</a>
+<header id="bar">
+<a class="brand" href="#top"><span class="box">AM</span><span class="who">Aviyansh Manchanda</span></a>
+<nav id="menu" aria-label="Main">
+<i id="glide" aria-hidden="true"></i>
+<a href="#about">About</a><a href="#work">Selected work</a><a href="#background">Background</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+</nav>
+<button type="button" class="resume" data-cv>Resume <span aria-hidden="true">↗</span></button>
+<button id="theme" type="button" class="sq" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<button id="burger" type="button" class="sq" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
 
-  <div class="marquee"><span>FULL-STACK BUILDER ✦ AI TINKERER ✦ HACKATHON HUMAN ✦ COMMUNITY PERSON ✦ FULL-STACK BUILDER ✦ AI TINKERER ✦ HACKATHON HUMAN ✦ COMMUNITY PERSON ✦&nbsp;</span></div>
+<main id="top">
+<noscript><p class="nojs">This site’s projects and timeline need JavaScript. My <a href="resume.pdf">resume</a> has the same details.</p></noscript>
+<div class="hero">
+<div class="stage">
+<div class="say">
+<h1 id="name" aria-label="Aviyansh Manchanda"><span class="ln" aria-hidden="true">Aviyansh</span><span class="ln" aria-hidden="true">Manchanda</span></h1>
+<p>I build full-stack and AI-powered products. Lately that has meant money, data and the startups around me in Jaipur.</p>
+<div class="acts"><a class="btn solid" href="#work">See selected work</a><button type="button" class="btn" data-cv>View resume</button></div>
+<div class="social"><a href="https://github.com/AviyanshM" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/aviyansh-manchanda-7a3a37218/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:aviyanshmanchanda@gmail.com">Email</a></div>
+</div>
+<div class="panel">
+<div class="field"><canvas id="field" aria-hidden="true"></canvas></div>
+<ul>
+<li><a href="#background"><span>Leading</span><b>Student Lead, AIC-MUJ</b></a></li>
+<li><a href="#background"><span>Interned</span><b>Data Science, Celebal Technologies</b></a></li>
+<li><a href="#proj-1"><span>Featured</span><b>FinIQ, a finance platform with an AI advisor</b></a></li>
+<li><a href="#background"><span>Studying</span><b>B.Tech at Manipal University Jaipur</b></a></li>
+</ul>
+</div>
+</div>
+<div class="meta foot"><span>Jaipur, India</span><span class="hints"><button type="button" data-jump>Quick jump <kbd>Ctrl K</kbd></button><a href="#about">Scroll to explore ↓</a></span></div>
+</div>
 
-  <main>
-    <section id="about">
-      <span class="section-tag">01 / a little context</span>
-      <h2>The serious version,<br>with fewer buzzwords.</h2>
-      <div class="about-grid">
-        <p class="about-copy">I’m a Jaipur-based pre-final-year student at Manipal University Jaipur, studying Computer &amp; Communication Engineering. I build primarily with the MERN stack and enjoy the fast, messy work of turning an early idea into something useful. My interests sit across AI, fintech, product development, and the startup ecosystem - usually wherever technology and entrepreneurship overlap.</p>
-        <ul class="facts">
-          <li><span>Base</span><span>Jaipur, India</span></li>
-          <li><span>Degree</span><span>B.Tech, CCE · 2024–28</span></li>
-          <li><span>Toolbox</span><span>MERN · Python · SQL · Tailwind</span></li>
-          <li><span>Focus</span><span>AI · Fintech · Products</span></li>
-        </ul>
-      </div>
-    </section>
+<section id="about">
+<p class="head"><span>02</span> / About</p>
+<h2>A builder who likes the business side of the product too.</h2>
+<div class="split">
+<div>
+<p class="lead">I’m a third-year Computer and Communication Engineering student at Manipal University Jaipur. I work mostly with the MERN stack, Python and SQL, and I’m most curious about AI, fintech and quantitative markets.</p>
+<p class="lead dim">Outside the editor I help run programmes at our incubation centre, and I was on the founding team of a travel startup that earned over ₹12 lakh with no outside funding.</p>
+</div>
+<dl class="stats">
+<div><dt>₹12L+</dt><dd>revenue at MysTrip, bootstrapped</dd></div>
+<div><dt>75+</dt><dd>startups helped incubate at AIC-MUJ</dd></div>
+<div><dt>1,200+</dt><dd>participants at IIC 2.0, where I ran finance</dd></div>
+<div><dt>15+</dt><dd>bugs found while testing for Rivals</dd></div>
+</dl>
+</div>
+<h4 class="sub">What I’m drawn to</h4>
+<div class="focus">
+<div><h3>AI that does a job</h3><p>Advisors, planners and assistants built on language models, like the finance advisor in FinIQ and the itineraries at MysTrip.</p></div>
+<div><h3>Money and markets</h3><p>Fintech and quantitative markets, backed by coursework in investment risk management.</p></div>
+<div><h3>Startups and people</h3><p>Incubation programmes, corporate relations and events, where founders meet mentors and investors.</p></div>
+<div><h3>Creative content</h3><p>Content and media, from event coverage at AIC-MUJ to the look and feel of what I build.</p></div>
+</div>
+<h4 class="sub">Toolkit</h4>
+<div class="kit">
+<div><h4>Languages</h4><p>Python, Java, C, C++, JavaScript, TypeScript, SQL, HTML5, CSS3</p></div>
+<div><h4>Build</h4><p>React, Node.js, Express, MongoDB, MySQL, Firebase, Prisma, Tailwind CSS, REST APIs</p></div>
+<div><h4>Data and AI</h4><p>Machine learning, deep learning, generative AI, data structures</p></div>
+<div><h4>Ship</h4><p>AWS, Google Cloud, Git, GitHub, Vercel, Netlify</p></div>
+</div>
+</section>
 
-    <section id="experience">
-      <span class="section-tag">02 / wearing a few hats</span>
-      <h2>Work that happened<br>outside the classroom.</h2>
-      <div class="timeline">
-        <article class="role"><span class="role-date">AUG 2026 - PRESENT</span><div><h3>Student Lead</h3><p class="company">AIC-MUJ · Atal Incubation Centre</p><p>Grew from working team to core team, Student Co-Lead, and now Student Lead - supporting innovation programming, including Startup Weekend Jaipur, Startup Mela, Incubation cohorts, and Incubation 4.0.</p></div></article>
-        <article class="role"><span class="role-date">JUL 2025 - AUG 2026</span><div><h3>Founding Team</h3><p class="company">MysTrip · Jaipur</p><p>Helped build an AI-driven travel companion for personalised itineraries, real-time insights, interactive maps, cultural guides, and trusted local recommendations. Also supported Apex Treks, the fully managed trekking-experiences vertical.</p></div></article>
+<section id="work">
+<p class="head"><span>03</span> / Selected work</p>
+<h2>Five projects, each with something you can try.</h2>
+<p class="fhint">Pick a technology to see where I used it.</p>
+<div class="filter" id="filter" role="group" aria-label="Filter projects by technology"></div>
+<p class="fnote" id="fnote" aria-live="polite"></p>
+<article class="proj" id="proj-1">
+<div class="info"><div class="num"><span>01</span><span>Full-stack web app</span></div><h3>FinIQ</h3><p class="tag">A personal finance platform with an AI advisor that reads your own numbers</p>
+<p>Portfolio tracking, expense analytics, goal planning and alerts in one place, with an admin dashboard for managing users.</p>
+<p>The advisor passes your holdings, spending and goals to Claude. Without an API key it falls back to a rule-based summary, so the app still works.</p>
+<p>It also has a market-data pipeline with live crypto prices, a simulated fallback and scheduled alerts.</p><dl class="figs"><div><dt>31</dt><dd>API endpoints</dd></div><div><dt>7</dt><dd>data models</dd></div><div><dt>10</dt><dd>screens</dd></div></dl><ul class="points"><li><b>Dashboard</b><span>Net worth, health score, allocation and spending trend</span></li><li><b>Goals</b><span>Milestone alerts at 50, 75 and 100%</span></li><li><b>Admin</b><span>Platform stats and user management</span></li></ul><ul class="chips"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>JWT</li><li>Claude API</li></ul>
+<div class="links"><button type="button" class="btn solid" data-case>Read the case study</button><a href="https://github.com/AviyanshM/finiq-v2" target="_blank" rel="noopener">Read the code</a></div>
+</div>
+<div class="demo">
+<h4>One rule from the fallback advisor</h4>
+<p class="note">It looks for a savings rate of 20% or more. Move the sliders.</p>
+<label class="range"><span>Monthly income <b id="iv"></b></span><input id="inc" type="range" min="20000" max="200000" step="5000" value="80000"></label>
+<label class="range"><span>Monthly spending <b id="ev"></b></span><input id="exp" type="range" min="5000" max="200000" step="1000" value="58000"></label>
+<div class="big" id="rate"></div><p class="out" id="advice" aria-live="polite"></p>
+</div>
+</article>
+<article class="proj" id="proj-2">
+<div class="info"><div class="num"><span>02</span><span>Two-sided marketplace</span></div><h3>MicroImpact</h3><p class="tag">A marketplace connecting micro-creators with brands</p>
+<p>Structured campaign workflows, so small creators and brands can find each other and see how a campaign performs.</p>
+<p>REST APIs on Node.js and MySQL handle users, campaigns and analytics, with separate authenticated dashboards for creators and brands.</p>
+<dl class="figs"><div><dt>2</dt><dd>user roles</dd></div><div><dt>3</dt><dd>layers: React, API, MySQL</dd></div></dl><ul class="points"><li><b>Brands</b><span>Run campaigns and track engagement</span></li><li><b>Creators</b><span>Get discovered and manage work</span></li><li><b>Core</b><span>Authentication and role-based dashboards</span></li></ul><ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>MySQL</li></ul>
+<div class="links"><a href="mailto:aviyanshmanchanda@gmail.com?subject=MicroImpact%20code">Ask me for the code</a></div></div>
+<div class="demo">
+<h4>Two sides of one campaign</h4>
+<p class="note">A simplified illustration of the role-based views.</p>
+<div class="seg" id="role"><button type="button" aria-pressed="true" data-r="brand">Brand</button><button type="button" aria-pressed="false" data-r="creator">Creator</button></div>
+<ul class="flow" id="flow" aria-live="polite"></ul>
+</div>
+</article>
+<article class="proj" id="proj-3">
+<div class="info"><div class="num"><span>03</span><span>Browser games</span></div><h3>Arcade Lab</h3><p class="tag">Six browser games, rebuilt from scratch</p>
+<p>Tetris, Pong, Maze Runner, Muncher, Snake and Tic-Tac-Toe, with a soundtrack and effects synthesised in the browser.</p>
+<p>The maze can reveal its shortest path, and the Tic-Tac-Toe opponent plays minimax.</p>
+<dl class="figs"><div><dt>6</dt><dd>games</dd></div><div><dt>3</dt><dd>Pong difficulty levels</dd></div><div><dt>3.8k</dt><dd>lines of source</dd></div></dl><ul class="points"><li><b>Maze</b><span>A new one every run, with shortest path reveal</span></li><li><b>Pong</b><span>Three AI difficulties</span></li><li><b>Sound</b><span>Synthesised with the Web Audio API</span></li></ul><ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>Web Audio API</li></ul>
+<div class="links"><a href="https://retro-arcade-game-lab-5ern.vercel.app" target="_blank" rel="noopener">Play it live</a><a href="https://github.com/AviyanshM/Retro-Arcade-Game-Lab" target="_blank" rel="noopener">Read the code</a></div>
+</div>
+<div class="demo">
+<h4>Try the minimax opponent</h4>
+<p class="note">You are X. A draw is the best you will get.</p>
+<div id="ttt"></div><p class="out" id="tmsg" aria-live="polite">Your move.</p>
+<button type="button" class="pill" id="again">Start over</button>
+</div>
+</article>
+<article class="proj" id="proj-4">
+<div class="info"><div class="num"><span>04</span><span>24-hour hackathon, team build</span></div><h3>Jolly LLM</h3><p class="tag">Argues both sides of a case, in a retro courtroom</p>
+<p>Type a case and get the prosecution’s and the defence’s arguments side by side. Built in 24 hours with team Prison Breakers at the Pixel Palettes Hackathon.</p>
+<p>I built the front end and worked with the team on the model integration.</p>
+<p>The interface is built to give clear, structured output from a single case prompt.</p><dl class="figs"><div><dt>24h</dt><dd>build time</dd></div><div><dt>2</dt><dd>sides argued per case</dd></div></dl><ul class="points"><li><b>Input</b><span>Any legal or ethical scenario</span></li><li><b>Output</b><span>Arguments for both sides</span></li><li><b>Style</b><span>Pixel courtroom with typewriter text</span></li></ul><ul class="chips"><li>JavaScript</li><li>Vite</li><li>Node.js</li><li>Express</li><li>Groq API with LLaMA 3</li></ul>
+<div class="links"><a href="https://jolly-llm-pixel.netlify.app" target="_blank" rel="noopener">Open the app</a><a href="https://github.com/AviyanshM/jolly-llm" target="_blank" rel="noopener">Read the code</a></div>
+</div>
+<div class="demo">
+<h4>A student is caught cheating in an entrance exam</h4>
+<p class="note">Sample arguments written for this page, not live model output.</p>
+<div class="seg" id="side"><button type="button" aria-pressed="true" data-s="0">Prosecution</button><button type="button" aria-pressed="false" data-s="1">Defence</button></div>
+<p class="out" id="arg" aria-live="polite"></p>
+</div>
+</article>
+<article class="proj" id="proj-5">
+<div class="info"><div class="num"><span>05</span><span>Productivity assistant</span></div><h3>Task Companion</h3><p class="tag">Say what you need to do, and it lands on your calendar</p>
+<p>A task manager that takes plain-English requests, saves them to Firestore and creates Google Calendar events.</p>
+<p>If a task involves a call, an Omnidimension voice agent can take it on.</p>
+<p>The React front end was deployed on Netlify, with an Express backend exposing REST APIs to keep tasks in sync.</p><dl class="figs"><div><dt>3</dt><dd>services: Firestore, Calendar, voice agent</dd></div></dl><ul class="points"><li><b>Capture</b><span>Plain-English task entry</span></li><li><b>Sync</b><span>Firestore and Google Calendar</span></li><li><b>Voice</b><span>Call automation through an AI agent</span></li></ul><ul class="chips"><li>React</li><li>Node.js</li><li>Express</li><li>Firebase</li><li>Python</li><li>Google Calendar API</li><li>Omnidimension</li></ul>
+<div class="links"><a href="https://youtu.be/My34Zp1W_SM" target="_blank" rel="noopener">Watch the demo</a></div>
+</div>
+<div class="demo">
+<h4>Type a task</h4>
+<p class="note">A tiny in-page parser that mimics the idea. Nothing is sent anywhere.</p>
+<input id="task" value="Call the mentor tomorrow at 5pm" aria-label="Task in plain English" maxlength="90">
+<ul class="flow" id="parsed" aria-live="polite"></ul>
+</div>
+</article>
+<h4 class="sub">Also on GitHub</h4>
+<ul class="repos">
+<li><a href="https://github.com/AviyanshM/Netflix-clone-master" target="_blank" rel="noopener"><b>Netflix clone</b><span>Responsive landing page with sign-in validation, in HTML, CSS and JavaScript</span><i aria-hidden="true">↗</i></a></li>
+<li><a href="https://github.com/AviyanshM" target="_blank" rel="noopener"><b>Full profile</b><span>Everything else I have pushed, including open-source work</span><i aria-hidden="true">↗</i></a></li>
+</ul>
+</section>
 
-        <article class="role"><span class="role-date">MAY - JUL 2026</span><div><h3>Data Science Intern</h3><p class="company">Celebal Technologies · Jaipur</p><p>Worked across Python, SQL, data analysis, machine learning, deep learning, and generative AI-putting data-focused skills into practice in a professional setting.</p></div></article>
-        <article class="role"><span class="role-date">MAY - JUN 2025</span><div><h3>Software Beta Tester</h3><p class="company">Rivals · Jaipur</p><p>Conducted rigorous testing of new patches, reported bugs, and worked with the software-development team to improve functionality and release quality.</p></div></article>
-        <article class="role"><span class="role-date">SEP - DEC 2025</span><div><h3>Contributor</h3><p class="company">GirlScript Summer of Code</p><p>Contributed to open-source development and learned the collaborative rhythm of code reviews, Git workflows, documentation, and distributed teams.</p></div></article>
-      </div>
-    </section>
+<section id="background">
+<p class="head"><span>04</span> / Background</p>
+<h2>Where I have worked and studied.</h2>
+<div class="tl">
+<div class="axis" aria-hidden="true"><span></span><div id="years"></div></div>
+<div id="rows" role="tablist" aria-label="Roles over time" aria-orientation="vertical"></div>
+</div>
+<div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+<div class="split two">
+<div><h4>Education</h4>
+<ul class="list">
+<li><b>Manipal University Jaipur</b><span>B.Tech, Computer and Communication Engineering</span><time>2024 to 2028</time></li>
+<li><b>Jayshree Periwal High School</b><span>High School Diploma</span><time>2014 to 2023</time></li>
+</ul></div>
+<div><h4>Leadership</h4>
+<ul class="list">
+<li><b>International Innovation Challenge 2.0</b><span>Budgets, expense tracking and registration, plus speaker and guest invitations</span><time>2025 to 2026</time></li>
+<li><b>International Innovation Challenge 3.0</b><span>Corporate relations with partners and sponsors</span><time>2025 to 2026</time></li>
+</ul></div>
+</div>
+</section>
 
-    <section id="projects">
-      <span class="section-tag">03 / selected rabbit holes</span>
-      <h2>Things I’ve made<br>instead of sleeping.</h2>
-      <div class="projects">
-        <a class="project" href="https://github.com/AviyanshM/finiq-v2" target="_blank" rel="noreferrer"><span class="project-no">01 - FINIQ</span><h3>Your money,<br>less mysterious ↗</h3><p>A full-stack personal-finance platform that combines investment tracking, expense analytics, goal planning, and a Claude-powered advisor that responds to a user’s real financial context.</p><div class="tags"><span>REACT</span><span>NODE</span><span>CLAUDE AI</span></div></a>
-        <a class="project" href="https://github.com/AviyanshM/MicroImpact--Influencer-Connect-Platform" target="_blank" rel="noreferrer"><span class="project-no">02 - MICROIMPACT</span><h3>Where small creators<br>meet big ideas ↗</h3><p>An influencer-marketing platform that connects micro-creators with brands through campaign workflows, role-based dashboards, analytics, and performance tracking.</p><div class="tags"><span>REACT</span><span>EXPRESS</span><span>MYSQL</span></div></a>
-        <a class="project" href="https://github.com/AviyanshM/jolly-llm" target="_blank" rel="noreferrer"><span class="project-no">03 - JOLLY LLM</span><h3>Legal arguments,<br>pixel energy ↗</h3><p>A fast-built AI project from the Pixel Palettes Hackathon that produces structured prosecution and defence perspectives from a case prompt - with an unapologetically pixel-art interface.</p><div class="tags"><span>JAVASCRIPT</span><span>AI/ML</span><span>HACKATHON</span></div></a>
-        <a class="project" href="https://github.com/AviyanshM" target="_blank" rel="noreferrer"><span class="project-no">04 - TASK COMPANION</span><h3>A personal assistant<br>with follow-through ↗</h3><p>An intelligent task manager that understands natural-language requests, stores tasks in real time, creates Calendar events automatically, and adds voice automation to the mix.</p><div class="tags"><span>FIREBASE</span><span>PYTHON</span><span>GOOGLE CALENDAR</span></div></a>
-        <a class="project" href="https://github.com/AviyanshM/Retro-Arcade-Game-Lab" target="_blank" rel="noreferrer"><span class="project-no">05 - ARCADE LAB</span><h3>Six classics,<br>rebuilt to play ↗</h3><p>A browser-based arcade collection featuring Tetris, Pong, Maze Runner, Muncher, Snake, and Tic-Tac-Toe-with difficulty settings, game logic, sound effects, and an unbeatable minimax opponent.</p><div class="tags"><span>REACT</span><span>TYPESCRIPT</span><span>WEB AUDIO</span></div></a>
-        <a class="project" href="https://github.com/AviyanshM/Netflix-clone-master" target="_blank" rel="noreferrer"><span class="project-no">06 - NETFLIX CLONE</span><h3>Pixels, practice,<br>and polish ↗</h3><p>A faithful interactive recreation of the Netflix homepage - a focused exercise in making familiar interfaces feel crisp using the fundamentals.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div></a>
-      </div>
-    </section>
+<section id="credentials">
+<p class="head"><span>05</span> / Credentials</p>
+<h2>Certifications and coursework.</h2>
+<ul class="creds">
+<li><b>AWS Fundamentals</b><span>Cloud</span></li>
+<li><b>IBM AI Foundations for Business</b><span>IBM</span></li>
+<li><b>Python Data Structures</b><span>Programming</span></li>
+<li><b>Career Essentials in Generative AI</b><span>Microsoft and LinkedIn</span></li>
+<li><b>Business Analysis and Process Management</b><span>Business</span></li>
+<li><b>Elements of AI</b><span>University of Helsinki</span></li>
+<li><b>Investment Risk Management</b><span>Coursera</span></li>
+</ul>
+</section>
 
-    <section id="now">
-      <div class="now">
-        <div><span class="section-tag">04 / live from the tabs</span><h2>What I’m up to right now.</h2></div>
-        <ul class="now-list">
-          <li><b>LEADING</b>Startup programmes and founder-facing initiatives as Director of Venture Execution at MUJ’s Entrepreneur &amp; Innovation Society.</li>
-          <li><b>EXPLORING</b>Data science, generative AI, and practical product experiences that solve everyday problems.</li>
-          <li><b>CONTRIBUTING</b>To the startup ecosystem at AIC-MUJ - helping founders, mentors, and investors end up in the same room.</li>
-          <li><b>SEEKING</b>Software-development and startup-tech opportunities, interesting collaborators, and excellent coffee.</li>
-        </ul>
-      </div>
-    </section>
+<section id="contact">
+<p class="head"><span>06</span> / Contact</p>
+<h2>Let’s build something.</h2>
+<p class="dim">I’m open to software development and startup-tech opportunities.</p>
+<a class="mail" href="mailto:aviyanshmanchanda@gmail.com">aviyanshmanchanda@<wbr>gmail.com</a>
+<div class="acts"><button type="button" class="btn solid" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/aviyansh-manchanda-7a3a37218/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/AviyanshM" target="_blank" rel="noopener">GitHub ↗</a></div>
+</section>
+</main>
 
-    <section class="contact" id="hello">
-      <span class="section-tag">05 / your turn</span>
-      <h2>Let’s make<br>something <em>fun.</em></h2>
-      <p>Have an idea, a project, a friendly hello, or an unreasonable amount of enthusiasm? My inbox and DMs are open.</p>
-      <div class="socials">
-        <a href="https://github.com/AviyanshM" target="_blank" rel="noreferrer">GITHUB ↗</a>
-        <a href="https://www.linkedin.com/in/aviyansh-manchanda-7a3a37218" target="_blank" rel="noreferrer">LINKEDIN ↗</a>
-        <a href="mailto:aviyanshmanchanda@gmail.com">EMAIL ME ↗</a>
-      </div>
-    </section>
+<footer>
+<div class="cols">
+<div><a class="brand" href="#top"><span class="box">AM</span><span>Aviyansh Manchanda</span></a><p>Full-stack and AI-powered products, from Jaipur.</p></div>
+<div><h4>Explore</h4><a href="#about">About</a><a href="#work">Selected work</a><a href="#background">Background</a><a href="#credentials">Credentials</a></div>
+<div><h4>Connect</h4><a href="mailto:aviyanshmanchanda@gmail.com">Email</a><a href="https://www.linkedin.com/in/aviyansh-manchanda-7a3a37218/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/AviyanshM" target="_blank" rel="noopener">GitHub</a></div>
+<div><h4>Resume</h4><button type="button" data-cv>Read it here</button><a href="resume.pdf" target="_blank" rel="noopener">Open the PDF</a></div>
+</div>
+<p class="giant" aria-hidden="true">Aviyansh</p>
+<div class="base"><span>© 2026 Aviyansh Manchanda</span><a href="#top">Back to top ↑</a></div>
+</footer>
 
-    <footer><span>© 2026 AVIYANSH MANCHANDA</span><span>MADE WITH CURIOSITY + CSS</span></footer>
-  </main>
+<dialog id="case" aria-labelledby="ct">
+<div class="dbar"><b id="ct">FinIQ case study</b><button type="button" class="btn" data-close>Close</button></div>
+<div class="study">
+<h3>The idea</h3>
+<p>Investments, spending and goals usually sit in different places, so advice rarely sees the whole picture. FinIQ keeps all three in one app and gives the advisor that shared view.</p>
+<dl class="figs"><div><dt>31</dt><dd>API endpoints</dd></div><div><dt>7</dt><dd>data models</dd></div><div><dt>10</dt><dd>screens</dd></div><div><dt>2</dt><dd>user roles</dd></div></dl>
+<h3>How it fits together</h3>
+<ol class="arch">
+<li><b>React client</b><span>Vite, Tailwind CSS, Recharts</span></li>
+<li><b>Express API</b><span>JWT access tokens (1 hour) with refresh (30 days)</span></li>
+<li><b>Prisma</b><span>SQLite by default, can switch to PostgreSQL</span></li>
+</ol>
+<div class="pair">
+<div><h4>Market data</h4><p>Crypto prices come from CoinGecko. If it can’t be reached, and for stocks, a small simulated price walk keeps the app working. Price moves raise alerts.</p></div>
+<div><h4>AI advisor</h4><p>The server builds a snapshot of holdings, goals and this month’s spending, sends it to Claude with the question, and streams the reply back.</p></div>
+</div>
+<h3>A decision worth explaining</h3>
+<p>The app should not break without a paid key or a live data feed. So the advisor has a rule-based fallback built on the same snapshot, and prices have a simulated fallback. Anyone can run the whole product locally.</p>
+<h3>Limits today, and what comes next</h3>
+<p>Stock prices are simulated, so the next step is a real market data provider. SQLite suits a demo; a hosted version would move to PostgreSQL.</p>
+<p><a href="https://github.com/AviyanshM/finiq-v2" target="_blank" rel="noopener">Read the code on GitHub</a></p>
+</div>
+</dialog>
+
+<dialog id="jump" aria-label="Quick jump">
+<input id="q" type="text" placeholder="Jump to a section, project or action" autocomplete="off" aria-label="Search">
+<ul id="hits"></ul>
+</dialog>
+
+<dialog id="cv" aria-label="Resume">
+<div class="dbar"><b>Resume</b><a class="btn" href="resume.pdf" target="_blank" rel="noopener" download="Aviyansh Manchanda Resume.pdf">Download PDF</a><button type="button" class="btn" id="close">Close</button></div>
+<div class="pages"><img src="assets/resume-1.png" alt="Resume page 1: summary, education, skills and experience" loading="lazy"><img src="assets/resume-2.png" alt="Resume page 2: experience and projects" loading="lazy"><img src="assets/resume-3.png" alt="Resume page 3: projects, leadership and certifications" loading="lazy"></div>
+</dialog>
+<script src="script.js"></script>
 </body>
 </html>

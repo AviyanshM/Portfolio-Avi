@@ -14,3 +14,5 @@ Put these files in a GitHub repo and import it in Vercel (framework: Other), or 
 - Timeline entries: the `roles` list in `script.js`
 - The site address `https://portfolio-avi-rose.vercel.app` is set in `index.html`, `sitemap.xml` and `robots.txt`. Change it if you deploy elsewhere.
 - New CV: replace `resume.pdf` and the `assets/resume-*.png` page images
+
+- Project screenshots: `assets/shot-*.webp`

@@ -30,17 +30,39 @@ if(!calm){
   ['pointerleave','pointercancel','pointerup'].forEach(n=>h1.addEventListener(n,()=>{px=null;go()}));
 }
 
-/* FinIQ */
-const inr=n=>'₹'+(+n).toLocaleString('en-IN');
-function finance(){const i=+$('#inc').value,e=+$('#exp').value,r=(i-e)/i*100;$('#iv').textContent=inr(i);$('#ev').textContent=inr(e);$('#rate').textContent=Math.round(r)+'%';
-$('#advice').textContent=r>=20?`You’re saving about ${Math.round(r)}% of your income this month. Solid.`:r>=0?`You’re saving about ${Math.round(r)}% this month. Aim for 20% or more.`:'You’re spending more than you earn this month.'}
-$('#inc').oninput=$('#exp').oninput=finance;finance();
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function seg(id,fn){const bs=$$(id+' button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.k)});bs[0].click()}
 
-function seg(id,fn){const bs=$$(id+' button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)});fn(bs[0])}
-const flows={brand:['Post a campaign brief','Discover micro-creators who fit','Track engagement while it runs','Judge the return'],creator:['Build a profile','Find campaigns that suit your audience','Deliver the work','See how your posts performed']};
-seg('#role',b=>$('#flow').innerHTML=flows[b.dataset.r].map(s=>`<li>${s}</li>`).join(''));
-const args=['An entrance exam only means something if every rank is earned. One dishonest score takes a seat from someone who did the work, and leniency invites the next attempt.','One act under heavy pressure should not end an education. The penalty must be proportionate, the evidence tested, and the student heard before anything is decided.'];
-seg('#side',b=>$('#arg').textContent=args[b.dataset.s]);
+/* JhansaCheck: hand-marked examples. [text] marks a warning phrase */
+const sms=[
+['Dear customer, your account will be [blocked today]. Update KYC at [sbi-kyc.xyz] and [share the OTP].','Likely scam',['Threatens to block the account','Look-alike web address','Asks for your OTP']],
+['[Work from home and earn ₹5,000 daily]. No interview. [Pay ₹499 registration] to start.','Likely scam',['Pay that sounds too good','Asks you to pay first']],
+['Your parcel is out for delivery today. Please keep your phone reachable.','No warning signs found',['That is not proof it is safe']]];
+seg('#scam',k=>{const[t,v,w]=sms[k];$('#sms').innerHTML=t.replace(/\[(.+?)\]/g,'<mark>$1</mark>');$('#verdict').textContent=v;$('#verdict').classList.toggle('bad',k<2);$('#signs').innerHTML=w.map(s=>`<li>${s}</li>`).join('')});
+
+/* SignBridge: figures from the model card */
+const acc=[[['Two neural networks (used)',95.2],['Extra trees',92.2],['Logistic regression',90.3]],[['Trained on source A, tested on B',51.0],['Trained on source B, tested on A',43.4]]];
+$('#barlist').innerHTML=[0,1,2].map(()=>'<div><span></span><b></b><i></i></div>').join('');
+seg('#bars',k=>$$('#barlist div').forEach((d,i)=>{const r=acc[k][i];d.hidden=!r;if(!r)return;d.children[0].textContent=r[0];d.children[1].textContent=r[1].toFixed(1)+'%';d.style.setProperty('--v',r[1]/100)}));
+
+/* FinIQ: SIP growth, paid at the start of each month */
+function sip(){const m=+$('#sm').value,y=+$('#sy').value,r=$('#sr').value/1200,n=y*12,v=m*((1+r)**n-1)/r*(1+r);
+  $('#smv').textContent=inr(m);$('#srv').textContent=$('#sr').value+'%';$('#syv').textContent=y;$('#fv').textContent=inr(v);$('#fvn').textContent=`${inr(m*n)} put in, ${inr(v-m*n)} from growth.`}
+['#sm','#sr','#sy'].forEach(i=>$(i).oninput=sip);sip();
+
+/* Vaidya Setu: a sketch of slot booking */
+const dayList=[1,2,3,4].map(i=>{const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})});
+const times=['09:30','10:15','11:00','14:30','16:45','18:00'];
+let day=0,slot=null;
+function booking(){$$('#days button').forEach((b,i)=>b.setAttribute('aria-pressed',i===day));$$('#slots button').forEach((b,i)=>{b.disabled=(i+day)%4===1;b.setAttribute('aria-pressed',i===slot)});
+  $('#booked').textContent=slot===null?'Choose a time.':`Held for ${dayList[day]} at ${times[slot]}.`}
+const pill=(box,t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;$(box).append(b)};
+dayList.forEach((t,i)=>pill('#days',t,()=>{day=i;slot=null;booking()}));
+times.forEach((t,i)=>pill('#slots',t,()=>{slot=i;booking()}));booking();
+
+/* MicroImpact */
+const flows=[['Post a campaign brief','Discover micro-creators who fit','Track engagement while it runs','Judge the return'],['Build a profile','Find campaigns that suit your audience','Deliver the work','See how your posts performed']];
+seg('#role',k=>$('#flow').innerHTML=flows[k].map(s=>`<li>${s}</li>`).join(''));
 
 /* Arcade: minimax */
 const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -52,27 +74,12 @@ function draw(){cells.forEach((c,i)=>{c.textContent=bd[i];c.dataset.v=bd[i];c.se
 function play(i){if(bd[i]||win(bd))return;bd[i]='X';if(!win(bd)){let best=-99,at;for(let j=0;j<9;j++)if(!bd[j]){bd[j]='O';const s=mm(bd,'X',0);bd[j]='';if(s>best){best=s;at=j}}bd[at]='O'}draw()}
 $('#again').onclick=()=>{bd.fill('');draw()};draw();
 
-/* Task Companion parser */
-function parse(){
-  const t=$('#task').value.trim(),days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
-  let d=new Date(),dated=false;const low=t.toLowerCase();
-  if(/\btomorrow\b/.test(low)){d.setDate(d.getDate()+1);dated=true}else if(/\btoday\b|\btonight\b/.test(low))dated=true;
-  else days.forEach((n,i)=>{if(new RegExp('\\b'+n+'\\b').test(low)){d.setDate(d.getDate()+((i-d.getDay()+7)%7||7));dated=true}});
-  const m=low.match(/\bat (\d{1,2})(?::(\d\d))?\s*(am|pm)?\b/)||low.match(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/);
-  let time='No time given';
-  if(m){let h=+m[1];if(m[3]==='pm'&&h<12)h+=12;if(m[3]==='am'&&h===12)h=0;if(h<24)time=String(h).padStart(2,'0')+':'+(m[2]||'00')}
-  const items=t?['Saved as a task',(dated?d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}):'No date given')+', '+time.toLowerCase(),dated?'Calendar event prepared':'Add a day to put it on the calendar']:['Type something to do'];
-  if(/\bcall\b/.test(low))items.push('Voice agent would be triggered');
-  $('#parsed').innerHTML=items.map(s=>`<li>${s}</li>`).join('');
-}
-$('#task').oninput=parse;parse();
-
 /* Experience timeline. Months counted from January 2025 = 0 */
 const now=(()=>{const d=new Date();return (d.getFullYear()-2025)*12+d.getMonth()+1})();
 const START=-3,END=Math.max(24,Math.ceil(now/12)*12);
 const roles=[
-{n:'Celebal Technologies',r:'Data Science Intern',w:'May to July 2026, Jaipur',s:16,e:19,p:['Worked through data problems end to end with Python, SQL, machine learning, deep learning and generative AI.','Cleaned, explored and reshaped raw datasets to surface patterns and prepare features a model could use.','Built, trained and evaluated machine learning and deep learning models, iterating on features and hyperparameters to improve predictions.','Explored LLM use cases, using prompt-driven workflows to automate analysis and content tasks.','Worked in an agile setup with mentors and fellow interns, documenting experiments and presenting findings to the team.']},
-{n:'AIC-MUJ',r:'Student Lead',w:'November 2024 to now, Atal Incubation Centre',s:-2,e:now,p:['Rose from the core team to co-lead to lead.','Organised Incubation 4.0, covering logistics, stakeholders and media for over 200 participants.','Helped incubate more than 75 startups.','Coordinated Startup Weekend Jaipur, Incubation 3.0, Startup Mela and several cohorts, connecting founders with mentors and investors.']},
+{n:'Celebal Technologies',r:'Data Science Intern',w:'May to July 2026, Jaipur',s:16,e:19,p:['Worked through data problems end to end with Python, SQL, machine learning, deep learning and generative AI.','Cleaned, explored and reshaped more than 10,000 rows of raw data to surface patterns and prepare features a model could use.','Built, trained and evaluated machine learning and deep learning models, iterating on features and hyperparameters to reach 91% prediction accuracy.','Explored LLM use cases, using prompt-driven workflows to automate analysis and content tasks.','Worked in an agile setup with mentors and fellow interns, documenting experiments and presenting findings to the team.']},
+{n:'AIC-MUJ',r:'Student Lead',w:'November 2024 to now, Atal Incubation Centre',s:-2,e:now,p:['Rose from the core team to co-lead to lead.','Organised Incubation 3.0 to 7.0, covering logistics, stakeholders and media, with over 200 participants at Incubation 4.0.','Helped incubate more than 90 startups.','Coordinated Startup Weekend Jaipur, Startup Mela and several cohorts, connecting founders with mentors and investors.']},
 {n:'MysTrip',r:'Founding Team Member',w:'June 2025 to July 2026, Jaipur',s:5,e:19,p:['An AI-powered travel startup that made over ₹12 lakh in direct sales with zero external funding, and became an official travel partner with AIC-MUJ.','Contributed to personalised itineraries, real-time crowd insights, interactive maps and curated local guides.','Supported the launch of Apex Treks, a fully managed trekking service with safety and logistics built in.','Coordinated product, marketing and operations.']},
 {n:'GirlScript Summer of Code',r:'Open Source Contributor',w:'September to December 2025, remote',s:8,e:12,p:['Implemented features and fixed bugs across several open source projects.','Took part in code reviews and documentation with developers around the world.']},
 {n:'Rivals',r:'Beta Tester and QA Engineer',w:'May to June 2025, remote',s:4,e:6,p:['Found more than 15 bugs and usability issues in patches and gameplay mechanics.','Worked with developers to document, prioritise and verify fixes, with regression testing across versions.']}];
@@ -146,15 +153,7 @@ function extraFor(){const i=rows.findIndex(r=>r.getAttribute('aria-selected')===
   if(!calm&&d.animate)d.animate([{opacity:.25},{opacity:1}],{duration:380,easing:'ease-out'})}
 extraFor();new MutationObserver(()=>{if(!$('#detail .chips'))extraFor()}).observe($('#detail'),{childList:true});
 
-/* filter the showcase by technology */
-const projs=$$('.proj'),tech=['React','TypeScript','Node.js','Express','MySQL','Prisma','Firebase','Python','Claude API','Web Audio API'];
-const uses=(p,t)=>[...p.querySelectorAll('.chips li')].some(l=>l.textContent===t);
-let sel=null;
-tech.forEach(t=>{const n=projs.filter(p=>uses(p,t)).length;if(!n)return;const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=`${t} <small>${n}</small>`;
-  b.onclick=()=>{sel=sel===t?null:t;$$('#filter button').forEach(x=>x.setAttribute('aria-pressed',x===b&&sel===t));
-    projs.forEach(p=>{p.classList.toggle('off',!!sel&&!uses(p,sel));$$('.chips li').forEach(l=>l.classList.toggle('hit',l.textContent===sel))});
-    $('#fnote').textContent=sel?`${sel}: ${projs.filter(p=>uses(p,sel)).map(p=>p.querySelector('h3').textContent).join(', ')}`:''};
-  $('#filter').append(b)});
+const projs=$$('.proj');
 
 /* quick jump */
 const jump=$('#jump'),q=$('#q'),hits=$('#hits');
